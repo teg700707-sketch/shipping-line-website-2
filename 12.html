@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대한민국 국적선사 바로가기</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght=300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+        }
+        .ship-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ship-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(56, 189, 248, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col justify-between">
+
+    <!-- Header Section -->
+    <header class="py-10 px-4 text-center border-b border-slate-800 bg-slate-950/40 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex flex-col items-center gap-4">
+            <!-- Icon/Logo -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 text-3xl mb-2 shadow-lg shadow-sky-500/10">
+                <i class="fa-solid fa-ship"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-black tracking-tight bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                대한민국 국적선사 링크 포털
+            </h1>
+            <p class="text-sm md:text-base text-slate-400 max-w-lg">
+                해운 산업을 선도하는 대한민국 주요 국적선사 8곳의 공식 홈페이지 링크를 모아두었습니다. 버튼 클릭 시 안전하게 새 창에서 열립니다.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-12">
+        <!-- Grid Layout for 8 Shipping Companies -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="company-grid">
+            <!-- Cards will be dynamically injected here for clean maintenance -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center border-t border-slate-900 bg-slate-950/80 text-xs text-slate-500">
+        <p>© 2026 대한민국 국적선사 통합 포털. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 8곳의 국적선사 메타데이터 정의 (흥아라인 주소 검증 후 수정 완료)
+        const shippingCompanies = [
+            {
+                name: "에이치엠엠",
+                fullName: "HMM",
+                url: "https://www.hmm21.com",
+                tags: ["컨테이너선", "글로벌원양선사"],
+                color: "from-red-500/20 to-rose-500/5",
+                borderColor: "group-hover:border-red-500/50"
+            },
+            {
+                name: "고려해운",
+                fullName: "KMTC",
+                url: "https://www.kmtc.co.kr",
+                tags: ["컨테이너선", "인트라아시아 1위"],
+                color: "from-blue-500/20 to-indigo-500/5",
+                borderColor: "group-hover:border-blue-500/50"
+            },
+            {
+                name: "장금상선",
+                fullName: "SINOKOR",
+                url: "https://www.sinokor.co.kr",
+                tags: ["컨테이너선", "한중일/동남아"],
+                color: "from-emerald-500/20 to-teal-500/5",
+                borderColor: "group-hover:border-emerald-500/50"
+            },
+            {
+                name: "흥아라인",
+                fullName: "Heung-A",
+                url: "https://www.heungaline.com", // 접속 불가 기존 도메인(heung-a.com)에서 실사용 공식 도메인으로 교체 완료
+                tags: ["컨테이너선", "케미컬탱커"],
+                color: "from-amber-500/20 to-orange-500/5",
+                borderColor: "group-hover:border-amber-500/50"
+            },
+            {
+                name: "남성해운",
+                fullName: "Namsung Shipping",
+                url: "https://www.namsung.co.kr",
+                tags: ["컨테이너선", "디지털 물류"],
+                color: "from-violet-500/20 to-purple-500/5",
+                borderColor: "group-hover:border-violet-500/50"
+            },
+            {
+                name: "천경해운",
+                fullName: "CK Line",
+                url: "https://www.ckline.co.kr",
+                tags: ["컨테이너선", "한중일/러시아"],
+                color: "from-cyan-500/20 to-sky-500/5",
+                borderColor: "group-hover:border-cyan-500/50"
+            },
+            {
+                name: "동영해운",
+                fullName: "Dongyoung Shipping",
+                url: "https://www.pcsline.co.kr", // 검증 및 수정된 안전한 공식 URL
+                tags: ["컨테이너선", "한일/한중 물류"],
+                color: "from-teal-500/20 to-emerald-500/5",
+                borderColor: "group-hover:border-teal-500/50"
+            },
+            {
+                name: "팬오션",
+                fullName: "Pan Ocean",
+                url: "https://www.panocean.com",
+                tags: ["벌크선", "탱커/LNG선"],
+                color: "from-pink-500/20 to-rose-500/5",
+                borderColor: "group-hover:border-pink-500/50"
+            }
+        ];
+
+        // 대시보드 그리드 생성
+        const container = document.getElementById('company-grid');
+        
+        shippingCompanies.forEach(company => {
+            const card = document.createElement('div');
+            card.className = "group relative rounded-2xl bg-slate-900/50 border border-slate-800 p-6 flex flex-col justify-between ship-card";
+            
+            // 카드 내부 디자인
+            card.innerHTML = `
+                <div class="absolute inset-0 bg-gradient-to-br ${company.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl -z-10"></div>
+                
+                <div>
+                    <!-- Card Header -->
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-semibold tracking-wider text-slate-500 uppercase">${company.fullName}</span>
+                    </div>
+                    
+                    <!-- Company Title -->
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">
+                        ${company.name}
+                    </h3>
+                    
+                    <!-- Tags -->
+                    <div class="flex flex-wrap gap-1.5 mb-6">
+                        ${company.tags.map(tag => `
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60 group-hover:border-sky-500/10">
+                                ${tag}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Action Button (이 버튼을 클릭했을 때만 링크 이동 수행) -->
+                <button class="w-full py-2.5 px-4 rounded-xl bg-slate-800/80 hover:bg-sky-500 text-slate-200 hover:text-white font-medium text-xs flex items-center justify-center gap-2 border border-slate-700/50 group-hover:border-sky-500/30 transition-all duration-200 cursor-pointer shadow-sm">
+                    <span>공식 사이트 이동</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </button>
+            `;
+
+            // 카드 내부의 특정 버튼에만 클릭 이벤트 등록
+            const actionButton = card.querySelector('button');
+            actionButton.addEventListener('click', (e) => {
+                e.stopPropagation(); // 혹시 모를 부모 전파 방지
+                window.open(company.url, '_blank', 'noopener,noreferrer');
+            });
+
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
